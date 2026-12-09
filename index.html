@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Başaran Bilişim — Yeni Nesil Yazılım &amp; Yapay Zekâ Stüdyosu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304070a'/%3E%3Crect x='3' y='3' width='26' height='26' rx='6' stroke='%2310b981' stroke-width='2' fill='rgba(16,185,129,0.14)'/%3E%3Ctext x='16' y='20' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='800' font-size='11'%3EBB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #04070a;
+      --surface: #0a1016;
+      --surface-2: #0f1720;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(16, 185, 129, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --mint: #34d399;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body {
+      background:
+        radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 10% 60%, rgba(52, 211, 153, 0.07) 0%, transparent 45%),
+        var(--bg);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); }
+
+    header, section, .marquee-wrap, footer { position: relative; z-index: 1; }
+    #world-net {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      padding: 0 16px;
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      padding: 0 18px;
+      background: rgba(10, 16, 22, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-ig {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-ig:hover { border-color: var(--mint); color: var(--mint); }
+    .hamburger {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .hamburger:hover { border-color: var(--mint); }
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .pasta-drawer {
+      max-width: 1160px;
+      margin: 10px auto 0;
+      background: rgba(10, 16, 22, 0.94);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 20px;
+      padding: 18px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .pasta-drawer.open { display: flex; }
+    .pasta-drawer a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 12px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .pasta-drawer a:hover { background: rgba(16, 185, 129, 0.14); color: var(--mint); }
+
+    .btn-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald);
+      color: #04070a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn-emerald:hover {
+      background: var(--mint);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.06); }
+
+    /* Split Hero */
+    .hero { padding: 84px 0 72px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mint);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--border-accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .avail-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--mint); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 540px;
+      margin-bottom: 30px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .metrics strong { display: block; font-size: 1.55rem; font-weight: 700; color: #fff; }
+    .metrics span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Terminal Card */
+    .terminal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .term-dots { display: flex; gap: 7px; }
+    .term-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .term-body {
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.75;
+      color: #cbd5e1;
+      min-height: 270px;
+    }
+    .t-green { color: var(--mint); }
+    .t-dim { color: #64748b; }
+
+    /* Marquee */
+    .marquee-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      overflow: hidden;
+      background: rgba(10, 16, 22, 0.6);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: scrollMarquee 22s linear infinite, marqueeColors 6s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #34d399, #c084fc, #38bdf8, #34d399);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.35));
+    }
+    @keyframes scrollMarquee {
+      to { transform: translateX(-50%); }
+    }
+    @keyframes marqueeColors {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* Sections */
+    section { padding: 90px 0; }
+    .sec-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mint);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .sec-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 36px;
+    }
+
+    /* Interactive Expandable Service Rows (archc.studio style) */
+    .service-rows {
+      display: grid;
+      gap: 14px;
+    }
+    .srv-row {
+      background: rgba(10, 16, 22, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      cursor: pointer;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+    .srv-row:hover, .srv-row.open {
+      border-color: var(--border-accent);
+      background: rgba(16, 185, 129, 0.06);
+      box-shadow: 0 12px 36px rgba(16, 185, 129, 0.12);
+    }
+    .srv-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .srv-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .srv-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--mint);
+      opacity: 0.85;
+    }
+    .srv-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .srv-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.3s, border-color 0.3s, color 0.3s, background 0.3s;
+    }
+    .srv-row:hover .srv-arrow, .srv-row.open .srv-arrow {
+      transform: rotate(-45deg);
+      border-color: var(--mint);
+      color: #04070a;
+      background: var(--mint);
+    }
+    .srv-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .srv-row.open .srv-body {
+      grid-template-rows: 1fr;
+    }
+    .srv-inner {
+      overflow: hidden;
+    }
+    .srv-inner p {
+      color: var(--muted);
+      margin: 16px 0 18px 38px;
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+    .srv-inner .chip-row {
+      margin-left: 38px;
+      padding-bottom: 4px;
+    }
+    .tabs-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .tab-list { display: grid; gap: 12px; }
+    .tab-btn {
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+      color: #fff;
+    }
+    .tab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tab-panel h3 { font-size: 1.6rem; margin-bottom: 12px; }
+    .tab-panel p { color: var(--muted); margin-bottom: 24px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--mint);
+    }
+
+    /* 3-Step Process */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mint);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Contact */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-family: var(--font-sans);
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--emerald); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .wa-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 60;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #25d366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+      text-decoration: none;
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--emerald); color: #04070a; font-weight: 700;
+      padding: 12px 24px; border-radius: 999px; opacity: 0; transition: all 0.3s; z-index: 100;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Ambient Cursor-Following Light (no click needed) */
+    #cursor-aura {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.16) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 72%);
+      transition: left 0.08s ease-out, top 0.08s ease-out;
+    }
+
+    /* Mouse Click Light Reflection */
+    .click-glow {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(0.4);
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.85) 0%, rgba(16, 185, 129, 0.35) 50%, transparent 75%);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.65);
+      animation: clickRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes clickRipple {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
+    }
+
+    /* FAQ Accordion (Bulletproof Flex) */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .faq-item {
+      background: rgba(10, 16, 22, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 22px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .faq-item.open { border-color: var(--border-accent); background: rgba(16, 185, 129, 0.06); }
+    .faq-q {
+      width: 100%; background: none; border: none; color: #fff;
+      padding: 20px 0; display: flex; align-items: center; justify-content: flex-start;
+      gap: 14px; text-align: left; font-family: var(--font-sans);
+      font-size: 1.02rem; font-weight: 600; cursor: pointer;
+    }
+    .faq-q-left { display: flex; align-items: center; gap: 14px; text-align: left; margin-right: auto; }
+    .faq-num { font-family: var(--font-mono); font-size: 12px; color: var(--mint); flex-shrink: 0; }
+    .faq-plus { font-family: var(--font-mono); font-size: 1.35rem; color: var(--muted); flex-shrink: 0; margin-left: auto; transition: transform 0.25s, color 0.25s; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); color: var(--mint); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+      color: var(--muted); font-size: 0.94rem; padding-left: 32px; text-align: left;
+    }
+    .faq-item.open .faq-a { max-height: 180px; padding-bottom: 20px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .tabs-layout, .grid-3, .contact-wrap { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 48px; }
+      section { padding: 64px 0; }
+    }
+    @media (max-width: 640px) {
+      .nav-ig { display: none; }
+      .nav-inner { padding: 0 12px; height: 58px; }
+      .brand { font-size: 0.96rem; gap: 8px; }
+      .btn-emerald { padding: 8px 14px !important; font-size: 0.82rem; }
+      .metrics { grid-template-columns: 1fr; gap: 12px; text-align: left; }
+      .contact-wrap { padding: 24px; }
+      .tab-panel { padding: 24px; }
+      .term-body { font-size: 12px; padding: 18px; min-height: 220px; }
+      .wa-fab { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-aura"></div>
+  <canvas id="world-net"></canvas>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect x="2" y="2" width="28" height="28" rx="7" stroke="#10b981" stroke-width="2" fill="rgba(16,185,129,0.12)" />
+          <text x="16" y="20" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11">BB</text>
+        </svg>
+        Başaran Bilişim
+      </a>
+      <ul class="nav-links">
+        <li><a href="#frontend">Frontend</a></li>
+        <li><a href="#backend">Backend</a></li>
+        <li><a href="#surec">Süreç</a></li>
+        <li><a href="#sss">SSS</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="https://www.instagram.com/basaran_bilisim/" target="_blank" rel="noopener noreferrer" class="nav-ig" title="Instagram @basaran_bilisim" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#iletisim" class="btn-emerald" style="border-radius:999px; padding:9px 20px;">Teklif Al →</a>
+        <button class="hamburger" id="pastaBtn" type="button" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="pasta-drawer" id="pastaDrawer">
+      <a href="#frontend">Frontend Mühendisliği</a>
+      <a href="#backend">Backend &amp; Bulut</a>
+      <a href="#surec">Çalışma Süreci</a>
+      <a href="#sss">Sık Sorulan Sorular</a>
+      <a href="#iletisim">İletişim &amp; Teklif</a>
+      <a href="https://www.instagram.com/basaran_bilisim/" target="_blank" rel="noopener noreferrer">Instagram (@basaran_bilisim) ↗</a>
+      <a href="https://wa.me/905442172365" target="_blank" rel="noopener noreferrer">WhatsApp (0544 217 23 65) ↗</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="avail-badge"><span class="avail-dot"></span> Yeni Nesil Yazılım &amp; Yapay Zekâ Mühendisliği</div>
+        <h1>Kodu değil,<br /><span>geleceği inşa ediyoruz.</span></h1>
+        <p>Başaran Bilişim; işletmenizi rakiplerinizin önüne taşıyan otonom yapay zekâ sistemleri, özel yazılımlar ve ışık hızında çalışan dijital ürünler geliştirir.</p>
+        <div class="hero-actions">
+          <a href="#iletisim" class="btn-emerald">Projeni Başlat →</a>
+          <a href="#frontend" class="btn-ghost">Teknolojileri İncele</a>
+        </div>
+        <div class="metrics">
+          <div><strong>120+</strong><span>Teslim Edilen Proje</span></div>
+          <div><strong>%99.9</strong><span>Sistem Sürekliliği</span></div>
+          <div><strong>7/24</strong><span>Teknik Destek</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="frontend">
+    <div class="container">
+      <span class="sec-label">FRONTEND MÜHENDİSLİĞİ</span>
+      <h2 class="sec-title">İlk bakışta güven veren, kusursuz arayüzler.</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-num">UI / UX TASARIM</span>
+          <h3>Ziyaretçiyi Müşteriye Dönüştürün</h3>
+          <p>React ve Next.js ile sadece güzel görünen değil; markanızın prestijini yansıtan ve satışa yönlendiren modern ekranlar.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">HIZ &amp; SEO</span>
+          <h3>Göz Açıp Kapayıncaya Kadar Açılır</h3>
+          <p>Google Core Web Vitals'tan 100 tam puan alan, sıfır bekleme süreli ve arama motorlarında zirveye oynayan altyapı.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">ETKİLEŞİM</span>
+          <h3>Yaşayan, Akıcı Deneyim</h3>
+          <p>Her dokunuşta premium hissettiren 60 FPS mikro-animasyonlarla kullanıcılarınızı sitenizde tutun.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="backend">
+    <div class="container">
+      <span class="sec-label">BACKEND &amp; BULUT MİMARİSİ</span>
+      <h2 class="sec-title">Görünmeyen yerde çalışan, kusursuz zekâ.</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-num">ÖLÇEKLENEBİLİR API</span>
+          <h3>Zirve Trafikte Bile Sıfır Yavaşlama</h3>
+          <p>En yoğun kampanya anlarında dahi milisaniyelik yanıtlar üreten, geleceğe hazır bulut ve mikroservis mimarisi.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">SİBER GÜVENLİK</span>
+          <h3>Dijital Kaleniz Her An Koruma Altında</h3>
+          <p>Çok katmanlı şifreleme, sıfır veri kaybı garantisi ve KVKK uyumuyla markanızın itibarını zırh gibi koruyoruz.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">OTONOM YAPAY ZEKÂ</span>
+          <h3>İşinizi Kendi Kendine Büyüten Motor</h3>
+          <p>Müşteri taleplerini anında yanıtlayan, verileri analiz edip karar destek sunan 7/24 aktif akıllı ajanlar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="surec">
+    <div class="container">
+      <span class="sec-label">ÇALIŞMA SÜRECİ</span>
+      <h2 class="sec-title">Sürprizsiz, ölçülebilir ve kusursuz teslimat.</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Strateji &amp; Net Yol Haritası</h3>
+          <p>Vizyonunuzu dinliyor, teknik mimariyi ve sabit bütçeli planı 48 saat içinde masanıza koyuyoruz.</p>
+        </div>
+        <div class="card">
+          <h3>Canlı Sprintler &amp; Tam Şeffaflık</h3>
+          <p>Her hafta canlı test linki üzerinden ürününüzün büyümesini bizzat izleyin, anında yön verin.</p>
+        </div>
+        <div class="card">
+          <h3>Sıfır Kesintiyle Zirveye Çıkış</h3>
+          <p>Güvenli lansman, 7/24 proaktif izleme ve işiniz büyüdükçe yanınızda duran SLA garantili destek.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sss">
+    <div class="container">
+      <span class="sec-label">SIK SORULAN SORULAR</span>
+      <h2 class="sec-title" style="margin-bottom: 10px;">Merak edilenler, <span style="color: var(--muted);">net.</span></h2>
+      <p style="color: var(--muted); margin-bottom: 24px;">Süre, bütçe, sahiplik ve destek konularında en çok sorulanlar.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="faq-q-left"><span class="faq-num">01</span> Başaran Bilişim rakiplerinden neyi farklı yapıyor?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Hazır şablonlar veya yavaş ajans süreçleri yerine; doğrudan gelir ve hız odaklı, sıfırdan size özel kodlanmış yapay zekâ destekli sistemler kuruyoruz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="faq-q-left"><span class="faq-num">02</span> Projem ne kadar sürede yayına hazır hale gelir?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Kurumsal web platformlarını 2–3 hafta, özel yazılım ve yapay zekâ entegrasyonlu sistemleri ise haftalık canlı demolarla 4–8 hafta içinde yayına alıyoruz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="faq-num">03</span> Proje bittiğinde kaynak kodların %100 sahibi biz mi oluyoruz?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Kesinlikle evet. Geliştirilen tüm kaynak kodlar, veritabanı ve tasarım hakları teslimat anında tamamen firmanıza devredilir; hiçbir yere bağımlı kalmazsınız.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="faq-num">04</span> Yapay zekâ sistemleri şirketimize nasıl kazanç sağlar?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">7/24 çalışan akıllı müşteri asistanları, otomatik teklif/veri işleme botları ve CRM otomasyonlarıyla personel maliyetini düşürüp satış dönüşümünü hızlandırır.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="faq-num">05</span> Bütçe konusunda sonradan sürpriz maliyet çıkar mı?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Hayır. İşe başlamadan önce sabit fiyat ve net teslim tarihi sözleşmesi yapıyoruz; onayınız dışında tek kuruş ek maliyet çıkmaz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="faq-num">06</span> Kodlamaya geçmeden önce tasarımı görüp onaylayabilir miyiz?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Evet. Tüm ekranların etkileşimli prototipini hazırlayıp sizin onayınızdan geçirdikten sonra geliştirmeye başlıyoruz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="faq-num">07</span> Yayına aldıktan sonra teknik destek ve garanti veriyor musunuz?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Evet, tüm projelerimizde 7/24 izleme, güvenlik güncellemeleri ve SLA garantili kesintisiz teknik destek sunuyoruz.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="container">
+      <div class="contact-wrap">
+        <div>
+          <span class="sec-label">İLETİŞİM</span>
+          <h2 class="sec-title" style="margin-bottom:16px;">Projenizi konuşalım.</h2>
+          <p style="color:var(--muted); margin-bottom:28px;">Hemen form doldurun veya doğrudan telefon ve Instagram üzerinden bize ulaşın.</p>
+          <p style="line-height:2;">
+            <strong>Telefon:</strong> 0544 217 23 65<br />
+            <strong>E-posta:</strong> info@basaranbilisim.com<br />
+            <strong>Instagram:</strong> <a href="https://www.instagram.com/basaran_bilisim/" target="_blank" rel="noopener noreferrer" style="color:var(--mint); text-decoration:none; font-weight:600;">@basaran_bilisim ↗</a>
+          </p>
+        </div>
+        <form id="contactForm">
+          <input type="text" class="form-input" placeholder="Adınız Soyadınız *" required />
+          <input type="email" class="form-input" placeholder="E-posta Adresiniz *" required />
+          <input type="tel" class="form-input" placeholder="Telefon Numaranız" />
+          <textarea class="form-input" rows="4" placeholder="Projenizden kısaca bahsedin *" required></textarea>
+          <button type="submit" class="btn-emerald" style="width:100%; justify-content:center;">Teklif Talebi Gönder →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer style="background: rgba(6, 10, 15, 0.9); backdrop-filter: blur(16px); border-top: 1px solid rgba(16, 185, 129, 0.2); padding: 56px 0 28px;">
+    <div class="container">
+      <div class="grid-3" style="margin-bottom: 40px;">
+        <div>
+          <a href="#" class="brand" style="margin-bottom: 12px;">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="7" stroke="#10b981" stroke-width="2" fill="rgba(16,185,129,0.12)" />
+              <text x="16" y="20" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11">BB</text>
+            </svg>
+            Başaran Bilişim
+          </a>
+          <p style="color: var(--muted); font-size: 0.9rem; max-width: 300px;">
+            Özel yazılım mimarisi, otonom yapay zekâ sistemleri ve yüksek performanslı dijital ürünler geliştiren teknoloji stüdyosu.
+          </p>
+        </div>
+        <div>
+          <h4 style="color: #fff; margin-bottom: 14px; font-size: 0.95rem;">Hızlı Menü</h4>
+          <div style="display: grid; gap: 8px;">
+            <a href="frontend.html" style="color: var(--muted); text-decoration: none;">Frontend Mühendisliği</a>
+            <a href="backend.html" style="color: var(--muted); text-decoration: none;">Backend &amp; Bulut</a>
+            <a href="surec.html" style="color: var(--muted); text-decoration: none;">Çalışma Süreci</a>
+            <a href="sss.html" style="color: var(--muted); text-decoration: none;">Sık Sorulan Sorular</a>
+            <a href="iletisim.html" style="color: var(--muted); text-decoration: none;">İletişim</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="color: #fff; margin-bottom: 14px; font-size: 0.95rem;">İletişim &amp; Sosyal</h4>
+          <div style="display: grid; gap: 8px;">
+            <a href="tel:+905442172365" style="color: var(--muted); text-decoration: none;">0544 217 23 65</a>
+            <a href="mailto:info@basaranbilisim.com" style="color: var(--muted); text-decoration: none;">info@basaranbilisim.com</a>
+            <a href="https://www.instagram.com/basaran_bilisim/" target="_blank" rel="noopener noreferrer" style="color: var(--mint); text-decoration: none;">Instagram (@basaran_bilisim) ↗</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--border); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <span>© 2026 Başaran Bilişim. Tüm hakları saklıdır.</span>
+        <span class="mono" style="color: var(--mint);">● SİSTEMLER AKTİF // 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/905442172365" target="_blank" rel="noopener noreferrer" class="wa-fab" title="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.25-1.672-1.25-3.188 0-1.516.797-2.266 1.078-2.578.281-.312.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+  </a>
+
+  <div class="toast" id="toast">Talebiniz alındı! En kısa sürede dönüş yapacağız.</div>
+
+  <script>
+    const tabData = [
+      {
+        title: 'Özel Yazılım & ERP',
+        desc: 'Şirket içi iş akışlarınıza birebir oturan, rol bazlı yetkilendirme ve gerçek zamanlı raporlama sunan ölçeklenebilir yönetim sistemleri geliştiriyoruz.',
+        chips: ['Bulut Mimari', 'API Entegrasyonu', 'Tam Kaynak Kod']
+      },
+      {
+        title: 'Yapay Zekâ & Otomasyon',
+        desc: 'Şirket verilerinizle çalışan akıllı asistanlar, otomatik müşteri destek botları ve tekrarlayan işleri sıfırlayan iş akışı otomasyonları kuruyoruz.',
+        chips: ['RAG Asistanlar', 'LLM Entegrasyonu', 'Süreç Otomasyonu']
+      },
+      {
+        title: 'Kurumsal Web & E-Ticaret',
+        desc: 'Yüksek hızda açılan, SEO uyumlu, mobil öncelikli kurumsal web siteleri ve sanal POS entegrasyonlu B2B/B2C e-ticaret platformları.',
+        chips: ['Core Web Vitals 100', 'SEO Mimarisi', 'Sanal POS']
+      },
+      {
+        title: 'Mobil Uygulama (iOS/Android)',
+        desc: 'Flutter ve React Native ile tek kod tabanından yüksek performanslı uygulamalar, mağaza yayını ve anlık bildirim altyapısı.',
+        chips: ['iOS & Android', 'Push Bildirim', 'Mağaza Yayını']
+      }
+    ];
+
+    document.querySelectorAll('.srv-row').forEach(row => {
+      row.addEventListener('click', () => {
+        const isOpen = row.classList.contains('open');
+        document.querySelectorAll('.srv-row').forEach(r => r.classList.remove('open'));
+        if (!isOpen) row.classList.add('open');
+      });
+    });
+
+    const pastaBtn = document.getElementById('pastaBtn');
+    const pastaDrawer = document.getElementById('pastaDrawer');
+    pastaBtn.addEventListener('click', () => {
+      pastaBtn.classList.toggle('open');
+      pastaDrawer.classList.toggle('open');
+    });
+    pastaDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        pastaBtn.classList.remove('open');
+        pastaDrawer.classList.remove('open');
+      });
+    });
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Ambient cursor-following light (no click needed)
+    const cursorAura = document.getElementById('cursor-aura');
+    window.addEventListener('mousemove', e => {
+      if (cursorAura) {
+        cursorAura.style.left = e.clientX + 'px';
+        cursorAura.style.top = e.clientY + 'px';
+      }
+    });
+
+    // Mouse click light reflection
+    window.addEventListener('pointerdown', e => {
+      const glow = document.createElement('span');
+      glow.className = 'click-glow';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+      document.body.appendChild(glow);
+      setTimeout(() => glow.remove(), 580);
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      e.target.reset();
+      setTimeout(() => t.classList.remove('show'), 3200);
+    });
+
+    // Dynamic 3D World Globe Network
+    (function () {
+      const canvas = document.getElementById('world-net');
+      const ctx = canvas.getContext('2d');
+      let miniNodes = [];
+      let w, h, nodes = [];
+      let angleY = 0, targetAngleY = 0, targetTiltX = 0.25, tiltX = 0.25, flowTime = 0;
+
+      window.addEventListener('mousemove', e => {
+        targetAngleY = ((e.clientX / window.innerWidth) - 0.5) * Math.PI * 2;
+        targetTiltX = ((e.clientY / window.innerHeight) - 0.5) * Math.PI * 0.8;
+      });
+
+      function init() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        nodes = [];
+        const total = 180;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        const symbols = ['JS', 'TS', 'PY', 'GO', 'AI', '<>', '{}', 'SQL', 'API', '⚛'];
+        for (let i = 0; i < total; i++) {
+          const y = 1 - (i / (total - 1)) * 2;
+          const r = Math.sqrt(1 - y * y);
+          const theta = goldenAngle * i;
+          nodes.push({
+            x: Math.cos(theta) * r,
+            y,
+            z: Math.sin(theta) * r,
+            pulse: Math.random() * Math.PI * 2,
+            symbol: i % 11 === 0 ? symbols[Math.floor(Math.random() * symbols.length)] : null
+          });
+        }
+        miniNodes = Array.from({ length: 42 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.2 + 0.9
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Extra small floating dynamic networks across the background
+        for (let i = 0; i < miniNodes.length; i++) {
+          const m = miniNodes[i];
+          m.x += m.vx; m.y += m.vy;
+          if (m.x < 0 || m.x > w) m.vx *= -1;
+          if (m.y < 0 || m.y > h) m.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+          ctx.fill();
+          for (let j = i + 1; j < miniNodes.length; j++) {
+            const m2 = miniNodes[j];
+            const md = Math.hypot(m.x - m2.x, m.y - m2.y);
+            if (md < 120) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - md / 120) * 0.22})`;
+              ctx.lineWidth = 0.8;
+              ctx.moveTo(m.x, m.y);
+              ctx.lineTo(m2.x, m2.y);
+              ctx.stroke();
+            }
+          }
+        }
+        angleY += (targetAngleY - angleY) * 0.04 + 0.0005;
+        tiltX += (targetTiltX - tiltX) * 0.04;
+        flowTime += 0.0014;
+
+        const radius = Math.min(w, h) * 0.58;
+        const cx = w * 0.52;
+        const cy = h * 0.5;
+        const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+        const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+        // Smooth continuous vivid neon color interpolation: Neon Green <-> Neon Purple <-> Neon Cyan
+        const t = (Math.sin(angleY * 3.2) + 1) / 2; // 0..1 smooth wave
+        const c1 = [0, 255, 170];   // Neon Green
+        const c2 = [217, 70, 239];  // Neon Purple
+        const c3 = [56, 189, 248];  // Neon Cyan
+        let rgb;
+        if (t < 0.5) {
+          const k = t * 2;
+          rgb = c1.map((v, i) => Math.round(v + (c2[i] - v) * k));
+        } else {
+          const k = (t - 0.5) * 2;
+          rgb = c2.map((v, i) => Math.round(v + (c3[i] - v) * k));
+        }
+        const dynColor = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+        const dynGlow = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 1)`;
+
+        // 3D Center Emblem: Clean, refined "BB" monogram
+        ctx.save();
+        ctx.translate(cx, cy);
+        const pulseScale = 1 + Math.sin(angleY * 2) * 0.03;
+        ctx.scale(pulseScale, pulseScale * Math.cos(tiltX * 0.35));
+
+        // Soft dark backdrop circle for high readability without eye strain
+        ctx.beginPath();
+        ctx.arc(0, 0, 52, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(4, 7, 10, 0.72)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = dynColor;
+        ctx.stroke();
+
+        // Outer rotating dashed orbital ring
+        ctx.save();
+        ctx.rotate(angleY * 2);
+        ctx.beginPath();
+        ctx.setLineDash([6, 8]);
+        ctx.arc(0, 0, 58, 0, Math.PI * 2);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = dynColor;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Sleek geometric studio BB monogram with code brackets
+        ctx.shadowColor = dynGlow;
+        ctx.shadowBlur = 16;
+        ctx.font = '800 32px "Outfit", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = dynColor;
+        ctx.fillText('BB', 0, -4);
+
+        ctx.shadowBlur = 0;
+        ctx.font = '600 18px "JetBrains Mono", monospace';
+        ctx.fillStyle = dynColor;
+        ctx.fillText('{', -32, -4);
+        ctx.fillText('}', 32, -4);
+
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.fillStyle = dynColor;
+        ctx.fillText('JS • PY • TS • GO', 0, 23);
+        ctx.restore();
+
+        const proj = nodes.map(n => {
+          n.pulse += 0.03;
+          const x1 = n.x * cosY - n.z * sinY;
+          const z1 = n.z * cosY + n.x * sinY;
+          const y2 = n.y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + n.y * sinX;
+          const scale = 1.6 / (2.2 - z2);
+          return {
+            sx: cx + x1 * radius * scale,
+            sy: cy + y2 * radius * scale,
+            z: z2,
+            scale,
+            p: n.pulse,
+            symbol: n.symbol
+          };
+        });
+
+        for (let i = 0; i < proj.length; i++) {
+          const a = proj[i];
+          if (a.z < -0.35) continue;
+
+          // Power-transfer arrows from center BB to front-facing symbol nodes
+          if (a.symbol && a.z > 0.15) {
+            const dx = a.sx - cx;
+            const dy = a.sy - cy;
+            const len = Math.hypot(dx, dy);
+            if (len > 45) {
+              const ux = dx / len, uy = dy / len;
+              const startX = cx + ux * 46, startY = cy + uy * 46;
+              const endX = a.sx - ux * 14, endY = a.sy - uy * 14;
+              // Flowing programming language letters along the arrow path (slow & clear)
+              const codeStream = ['JS', 'PY', 'TS', 'GO', 'AI', '<>', '{}'];
+              const steps = 4;
+              ctx.font = '800 12px "JetBrains Mono", monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = dynColor;
+              const flowOffset = flowTime % 1;
+              for (let s = 0; s < steps; s++) {
+                const t = ((s / steps) + flowOffset) % 1;
+                const px = startX + (endX - startX) * t;
+                const py = startY + (endY - startY) * t;
+                ctx.fillText(codeStream[(i + s) % codeStream.length], px, py);
+              }
+
+              // Arrowhead
+              const headLen = 10;
+              const ang = Math.atan2(dy, dx);
+              ctx.beginPath();
+              ctx.moveTo(endX, endY);
+              ctx.lineTo(endX - headLen * Math.cos(ang - Math.PI / 6), endY - headLen * Math.sin(ang - Math.PI / 6));
+              ctx.lineTo(endX - headLen * Math.cos(ang + Math.PI / 6), endY - headLen * Math.sin(ang + Math.PI / 6));
+              ctx.closePath();
+              ctx.fillStyle = dynColor;
+              ctx.fill();
+            }
+          }
+          for (let j = i + 1; j < proj.length; j++) {
+            const b = proj[j];
+            if (b.z < -0.35) continue;
+            const d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
+            if (d < radius * 0.34) {
+              const alpha = (1 - d / (radius * 0.34)) * (a.z > 0 ? 0.32 : 0.12);
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
+              ctx.lineWidth = 1.1;
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.stroke();
+            }
+          }
+          const dotAlpha = a.z > 0 ? 0.8 : 0.22;
+          if (a.symbol && a.z > -0.1) {
+            const fSize = Math.max(11, Math.round(13 * a.scale));
+            ctx.font = `700 ${fSize}px "JetBrains Mono", monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = `rgba(52, 211, 153, ${dotAlpha})`;
+            ctx.fillText(a.symbol, a.sx, a.sy);
+          } else {
+            const dotR = (1.8 + Math.sin(a.p) * 0.6) * a.scale;
+            ctx.beginPath();
+            ctx.arc(a.sx, a.sy, Math.max(0.8, dotR), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(52, 211, 153, ${dotAlpha})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', init);
+      init();
+      draw();
+    })();
+  </script>
+</body>
+</html>
