@@ -73,7 +73,7 @@
   document.body.appendChild(footer);
 
   const ctx = canvas.getContext('2d');
-  let w, h, nodes = [], miniNodes = [], angleY = 0, targetAngleY = 0, targetTiltX = 0.25, tiltX = 0.25, flowTime = 0;
+  let w, h, nodes = [], miniNodes = [], angleY = 0, targetAngleY = 0, targetTiltX = 0.25, tiltX = 0.25, flowTime = 0, introT = 0;
 
   window.addEventListener('mousemove', e => {
     aura.style.left = e.clientX + 'px';
@@ -136,6 +136,9 @@
     angleY += (targetAngleY - angleY) * 0.04 + 0.0005;
     tiltX += (targetTiltX - tiltX) * 0.04;
     flowTime += 0.0014;
+    if (introT < 1) introT = Math.min(1, introT + 0.014);
+    const ease = 1 - Math.pow(1 - introT, 3);
+    const scatter = (1 - ease) * 220;
 
     const radius = Math.min(w, h) * 0.58, cx = w * 0.52, cy = h * 0.5;
     const cosY = Math.cos(angleY), sinY = Math.sin(angleY), cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
@@ -177,23 +180,26 @@
     ctx.setLineDash([]);
     ctx.restore();
 
+    ctx.globalAlpha = ease;
     ctx.shadowColor = dynGlow;
     ctx.shadowBlur = 16;
     ctx.font = '800 32px "Inter", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = dynColor;
-    ctx.fillText('BB', 0, -4);
+    ctx.fillText('B', -10 - scatter * 0.6, -4 - scatter * 0.8);
+    ctx.fillText('B', 10 + scatter * 0.6, -4 + scatter * 0.8);
 
     ctx.shadowBlur = 0;
     ctx.font = '600 18px "JetBrains Mono", monospace';
     ctx.fillStyle = dynColor;
-    ctx.fillText('{', -32, -4);
-    ctx.fillText('}', 32, -4);
+    ctx.fillText('{', -32 - scatter, -4);
+    ctx.fillText('}', 32 + scatter, -4);
 
     ctx.font = '600 9px "JetBrains Mono", monospace';
     ctx.fillStyle = dynColor;
-    ctx.fillText('JS • PY • TS • GO', 0, 23);
+    ctx.fillText('JS • PY • TS • GO', 0, 23 + scatter * 0.5);
+    ctx.globalAlpha = 1;
     ctx.restore();
 
     const proj = nodes.map(n => {
