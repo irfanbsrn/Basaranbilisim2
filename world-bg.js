@@ -73,7 +73,7 @@
   document.body.appendChild(footer);
 
   const ctx = canvas.getContext('2d');
-  let w, h, nodes = [], angleY = 0, targetAngleY = 0, targetTiltX = 0.25, tiltX = 0.25;
+  let w, h, nodes = [], miniNodes = [], angleY = 0, targetAngleY = 0, targetTiltX = 0.25, tiltX = 0.25, flowTime = 0;
 
   window.addEventListener('mousemove', e => {
     aura.style.left = e.clientX + 'px';
@@ -86,38 +86,178 @@
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
     nodes = [];
-    const total = 150, goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const total = 180, goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const symbols = ['JS', 'TS', 'PY', 'GO', 'AI', '<>', '{}', 'SQL', 'API', '⚛'];
     for (let i = 0; i < total; i++) {
       const y = 1 - (i / (total - 1)) * 2, r = Math.sqrt(1 - y * y), theta = goldenAngle * i;
-      nodes.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
+      nodes.push({
+        x: Math.cos(theta) * r,
+        y,
+        z: Math.sin(theta) * r,
+        pulse: Math.random() * Math.PI * 2,
+        symbol: i % 11 === 0 ? symbols[Math.floor(Math.random() * symbols.length)] : null
+      });
     }
+    miniNodes = Array.from({ length: 42 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.2 + 0.9
+    }));
   }
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
+
+    for (let i = 0; i < miniNodes.length; i++) {
+      const m = miniNodes[i];
+      m.x += m.vx; m.y += m.vy;
+      if (m.x < 0 || m.x > w) m.vx *= -1;
+      if (m.y < 0 || m.y > h) m.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+      ctx.fill();
+      for (let j = i + 1; j < miniNodes.length; j++) {
+        const m2 = miniNodes[j];
+        const md = Math.hypot(m.x - m2.x, m.y - m2.y);
+        if (md < 120) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - md / 120) * 0.22})`;
+          ctx.lineWidth = 0.8;
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m2.x, m2.y);
+          ctx.stroke();
+        }
+      }
+    }
+
     angleY += (targetAngleY - angleY) * 0.04 + 0.0005;
     tiltX += (targetTiltX - tiltX) * 0.04;
-    const radius = Math.min(w, h) * 0.55, cx = w * 0.52, cy = h * 0.5;
+    flowTime += 0.0014;
+
+    const radius = Math.min(w, h) * 0.58, cx = w * 0.52, cy = h * 0.5;
     const cosY = Math.cos(angleY), sinY = Math.sin(angleY), cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+    const t = (Math.sin(angleY * 3.2) + 1) / 2;
+    const c1 = [0, 255, 170], c2 = [217, 70, 239], c3 = [56, 189, 248];
+    let rgb;
+    if (t < 0.5) {
+      const k = t * 2;
+      rgb = c1.map((v, i) => Math.round(v + (c2[i] - v) * k));
+    } else {
+      const k = (t - 0.5) * 2;
+      rgb = c2.map((v, i) => Math.round(v + (c3[i] - v) * k));
+    }
+    const dynColor = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+    const dynGlow = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 1)`;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    const pulseScale = 1 + Math.sin(angleY * 2) * 0.03;
+    ctx.scale(pulseScale, pulseScale * Math.cos(tiltX * 0.35));
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 52, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(4, 7, 10, 0.72)';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = dynColor;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.rotate(angleY * 2);
+    ctx.beginPath();
+    ctx.setLineDash([6, 8]);
+    ctx.arc(0, 0, 58, 0, Math.PI * 2);
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = dynColor;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    ctx.shadowColor = dynGlow;
+    ctx.shadowBlur = 16;
+    ctx.font = '800 32px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = dynColor;
+    ctx.fillText('BB', 0, -4);
+
+    ctx.shadowBlur = 0;
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.fillStyle = dynColor;
+    ctx.fillText('{', -32, -4);
+    ctx.fillText('}', 32, -4);
+
+    ctx.font = '600 9px "JetBrains Mono", monospace';
+    ctx.fillStyle = dynColor;
+    ctx.fillText('JS • PY • TS • GO', 0, 23);
+    ctx.restore();
+
     const proj = nodes.map(n => {
+      n.pulse += 0.03;
       const x1 = n.x * cosY - n.z * sinY, z1 = n.z * cosY + n.x * sinY;
       const y2 = n.y * cosX - z1 * sinX, z2 = z1 * cosX + n.y * sinX;
       const scale = 1.6 / (2.2 - z2);
-      return { sx: cx + x1 * radius * scale, sy: cy + y2 * radius * scale, z: z2, scale };
+      return { sx: cx + x1 * radius * scale, sy: cy + y2 * radius * scale, z: z2, scale, p: n.pulse, symbol: n.symbol };
     });
+
     for (let i = 0; i < proj.length; i++) {
       const a = proj[i]; if (a.z < -0.35) continue;
+
+      if (a.symbol && a.z > 0.15) {
+        const dx = a.sx - cx, dy = a.sy - cy, len = Math.hypot(dx, dy);
+        if (len > 45) {
+          const ux = dx / len, uy = dy / len;
+          const startX = cx + ux * 46, startY = cy + uy * 46;
+          const endX = a.sx - ux * 14, endY = a.sy - uy * 14;
+          const codeStream = ['JS', 'PY', 'TS', 'GO', 'AI', '<>', '{}'];
+          const steps = 4;
+          ctx.font = '800 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = dynColor;
+          const flowOffset = flowTime % 1;
+          for (let s = 0; s < steps; s++) {
+            const st = ((s / steps) + flowOffset) % 1;
+            ctx.fillText(codeStream[(i + s) % codeStream.length], startX + (endX - startX) * st, startY + (endY - startY) * st);
+          }
+          const headLen = 10, ang = Math.atan2(dy, dx);
+          ctx.beginPath();
+          ctx.moveTo(endX, endY);
+          ctx.lineTo(endX - headLen * Math.cos(ang - Math.PI / 6), endY - headLen * Math.sin(ang - Math.PI / 6));
+          ctx.lineTo(endX - headLen * Math.cos(ang + Math.PI / 6), endY - headLen * Math.sin(ang + Math.PI / 6));
+          ctx.closePath();
+          ctx.fillStyle = dynColor;
+          ctx.fill();
+        }
+      }
+
       for (let j = i + 1; j < proj.length; j++) {
         const b = proj[j]; if (b.z < -0.35) continue;
         const d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
         if (d < radius * 0.34) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(16,185,129,${(1 - d / (radius * 0.34)) * (a.z > 0 ? 0.3 : 0.1)})`;
+          ctx.strokeStyle = `rgba(16,185,129,${(1 - d / (radius * 0.34)) * (a.z > 0 ? 0.32 : 0.12)})`;
           ctx.lineWidth = 1.1; ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
         }
       }
-      ctx.beginPath(); ctx.arc(a.sx, a.sy, 1.8 * a.scale, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(52,211,153,${a.z > 0 ? 0.75 : 0.2})`; ctx.fill();
+
+      const dotAlpha = a.z > 0 ? 0.8 : 0.22;
+      if (a.symbol && a.z > -0.1) {
+        const fSize = Math.max(11, Math.round(13 * a.scale));
+        ctx.font = `700 ${fSize}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = `rgba(52, 211, 153, ${dotAlpha})`;
+        ctx.fillText(a.symbol, a.sx, a.sy);
+      } else {
+        const dotR = (1.8 + Math.sin(a.p) * 0.6) * a.scale;
+        ctx.beginPath(); ctx.arc(a.sx, a.sy, Math.max(0.8, dotR), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(52,211,153,${dotAlpha})`; ctx.fill();
+      }
     }
     requestAnimationFrame(draw);
   }
