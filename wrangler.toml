@@ -1,0 +1,12 @@
+name = "basaranbilisim2"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "basaran-db"
+database_id = "2c9a6d95-25b5-4ed0-929d-7b507680e0b0"
