@@ -223,7 +223,7 @@
         const bp = bbPieces[i];
         const px = bp.sx + (bp.tx - bp.sx) * ease;
         const py = bp.sy + (bp.ty - bp.sy) * ease;
-        ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
+        ctx.fillRect(px - 2.5, py - 2.5, 5, 5);
       }
     } else {
       ctx.font = '800 32px "Inter", sans-serif';
