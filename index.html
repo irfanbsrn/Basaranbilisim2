@@ -955,18 +955,21 @@
         localLeads.unshift({ ...payload, durum: 'YENİ' });
         localStorage.setItem('bb_leads', JSON.stringify(localLeads));
       }
-      // Send email copy to ibasaran931@gmail.com
-      fetch('https://formsubmit.co/ajax/ibasaran931@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'Başaran Bilişim - Yeni Teklif Talebi',
-          Ad_Soyad: payload.ad_soyad,
-          Eposta: payload.eposta,
-          Telefon: payload.telefon,
-          Mesaj: payload.mesaj
-        })
-      }).catch(() => {});
+      // Send email copy to ibasaran931@gmail.com via FormData
+      const fd = new FormData();
+      fd.append('_subject', 'Başaran Bilişim - Yeni Teklif Talebi');
+      fd.append('_captcha', 'false');
+      fd.append('Ad Soyad', payload.ad_soyad);
+      fd.append('E-posta', payload.eposta);
+      fd.append('Telefon', payload.telefon);
+      fd.append('Mesaj', payload.mesaj);
+      try {
+        await fetch('https://formsubmit.co/ajax/ibasaran931@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: fd
+        });
+      } catch (_) {}
 
       const t = document.getElementById('toast');
       t.classList.add('show');
