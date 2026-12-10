@@ -136,7 +136,7 @@
     angleY += (targetAngleY - angleY) * 0.04 + 0.0005;
     tiltX += (targetTiltX - tiltX) * 0.04;
     flowTime += 0.0014;
-    if (introT < 1) introT = Math.min(1, introT + 0.005);
+    if (introT < 1) introT = Math.min(1, introT + 0.0022);
     const ease = 1 - Math.pow(1 - introT, 3);
     const scatter = (1 - ease) * 340;
 
