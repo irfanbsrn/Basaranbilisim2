@@ -136,9 +136,9 @@
     angleY += (targetAngleY - angleY) * 0.04 + 0.0005;
     tiltX += (targetTiltX - tiltX) * 0.04;
     flowTime += 0.0014;
-    if (introT < 1) introT = Math.min(1, introT + 0.014);
+    if (introT < 1) introT = Math.min(1, introT + 0.005);
     const ease = 1 - Math.pow(1 - introT, 3);
-    const scatter = (1 - ease) * 220;
+    const scatter = (1 - ease) * 340;
 
     const radius = Math.min(w, h) * 0.58, cx = w * 0.52, cy = h * 0.5;
     const cosY = Math.cos(angleY), sinY = Math.sin(angleY), cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
@@ -187,8 +187,8 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = dynColor;
-    ctx.fillText('B', -10 - scatter * 0.6, -4 - scatter * 0.8);
-    ctx.fillText('B', 10 + scatter * 0.6, -4 + scatter * 0.8);
+    ctx.fillText('B', -10 - scatter * 0.9, -4 - scatter * 0.9);
+    ctx.fillText('B', 10 + scatter * 0.9, -4 + scatter * 0.9);
 
     ctx.shadowBlur = 0;
     ctx.font = '600 18px "JetBrains Mono", monospace';
