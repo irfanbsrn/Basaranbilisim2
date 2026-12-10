@@ -78,10 +78,10 @@
 
     <main class="main">
       <div class="stats">
-        <div class="stat-card"><span>Gelen Teklif Talepleri</span><strong id="leadCount">0</strong></div>
-        <div class="stat-card"><span>Aktif Projeler</span><strong>6</strong></div>
-        <div class="stat-card"><span>Sistem Durumu</span><strong>%99.9</strong></div>
-        <div class="stat-card"><span>Aylık Ziyaretçi</span><strong>3.420</strong></div>
+        <div class="stat-card"><span>Toplam Talep</span><strong id="leadCount">0</strong></div>
+        <div class="stat-card"><span>Yeni Talepler</span><strong id="newCount">0</strong></div>
+        <div class="stat-card"><span>Görüşülen Talepler</span><strong id="doneCount">0</strong></div>
+        <div class="stat-card"><span>Veritabanı</span><strong id="dbStatus" style="font-size:1.15rem;">Bağlanıyor...</strong></div>
       </div>
 
       <div class="panel">
@@ -136,6 +136,9 @@
         const json = await res.json();
         if (json.ok && Array.isArray(json.data)) {
           document.getElementById('leadCount').textContent = json.data.length;
+          document.getElementById('newCount').textContent = json.data.filter(r => r.durum !== 'GÖRÜŞÜLDÜ').length;
+          document.getElementById('doneCount').textContent = json.data.filter(r => r.durum === 'GÖRÜŞÜLDÜ').length;
+          document.getElementById('dbStatus').textContent = '● D1 Bağlı';
           tbody.innerHTML = json.data.map(row => `
             <tr>
               <td>${row.ad_soyad}</td>
