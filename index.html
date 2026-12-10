@@ -955,6 +955,19 @@
         localLeads.unshift({ ...payload, durum: 'YENİ' });
         localStorage.setItem('bb_leads', JSON.stringify(localLeads));
       }
+      // Send email copy to ibasaran931@gmail.com
+      fetch('https://formsubmit.co/ajax/ibasaran931@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Başaran Bilişim - Yeni Teklif Talebi',
+          Ad_Soyad: payload.ad_soyad,
+          Eposta: payload.eposta,
+          Telefon: payload.telefon,
+          Mesaj: payload.mesaj
+        })
+      }).catch(() => {});
+
       const t = document.getElementById('toast');
       t.classList.add('show');
       e.target.reset();
