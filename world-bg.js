@@ -217,7 +217,7 @@
     ctx.shadowColor = dynGlow;
     ctx.shadowBlur = 12;
     ctx.fillStyle = dynColor;
-    if (introT < 1) {
+    if (introT < 0.88) {
       // Draw 50 flying pieces assembling into "BB"
       for (let i = 0; i < bbPieces.length; i++) {
         const bp = bbPieces[i];
