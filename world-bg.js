@@ -169,7 +169,7 @@
     angleY += (targetAngleY - angleY) * 0.04 + 0.0005;
     tiltX += (targetTiltX - tiltX) * 0.04;
     flowTime += 0.0014;
-    if (introT < 1) introT = Math.min(1, introT + 0.0022);
+    if (introT < 1) introT = Math.min(1, introT + 0.0045);
     const ease = 1 - Math.pow(1 - introT, 3);
     const scatter = (1 - ease) * 340;
 
@@ -217,7 +217,7 @@
     ctx.shadowColor = dynGlow;
     ctx.shadowBlur = 12;
     ctx.fillStyle = dynColor;
-    if (introT < 0.88) {
+    if (introT < 0.65) {
       // Draw 50 flying pieces assembling into "BB"
       for (let i = 0; i < bbPieces.length; i++) {
         const bp = bbPieces[i];
