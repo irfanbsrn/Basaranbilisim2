@@ -73,7 +73,40 @@
   document.body.appendChild(footer);
 
   const ctx = canvas.getContext('2d');
-  let w, h, nodes = [], miniNodes = [], angleY = 0, targetAngleY = 0, targetTiltX = 0.25, tiltX = 0.25, flowTime = 0, introT = 0;
+  let w, h, nodes = [], miniNodes = [], bbPieces = [], angleY = 0, targetAngleY = 0, targetTiltX = 0.25, tiltX = 0.25, flowTime = 0, introT = 0;
+
+  // Sample 50+ pixel pieces forming the exact "BB" letters
+  (function buildBBPieces() {
+    const off = document.createElement('canvas');
+    off.width = 90; off.height = 44;
+    const octx = off.getContext('2d');
+    octx.font = '800 34px "Inter", sans-serif';
+    octx.textAlign = 'center';
+    octx.textBaseline = 'middle';
+    octx.fillStyle = '#fff';
+    octx.fillText('BB', 45, 22);
+    const data = octx.getImageData(0, 0, 90, 44).data;
+    const pts = [];
+    for (let y = 0; y < 44; y += 3) {
+      for (let x = 0; x < 90; x += 3) {
+        if (data[(y * 90 + x) * 4 + 3] > 128) {
+          pts.push({ tx: x - 45, ty: y - 26 });
+        }
+      }
+    }
+    // Pick ~50 evenly distributed pieces
+    const step = Math.max(1, Math.floor(pts.length / 50));
+    for (let i = 0; i < pts.length && bbPieces.length < 50; i += step) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 260 + Math.random() * 260;
+      bbPieces.push({
+        tx: pts[i].tx,
+        ty: pts[i].ty,
+        sx: Math.cos(ang) * dist,
+        sy: Math.sin(ang) * dist
+      });
+    }
+  })();
 
   window.addEventListener('mousemove', e => {
     aura.style.left = e.clientX + 'px';
@@ -180,25 +213,34 @@
     ctx.setLineDash([]);
     ctx.restore();
 
-    ctx.globalAlpha = ease;
+    ctx.globalAlpha = Math.min(1, ease * 1.2);
     ctx.shadowColor = dynGlow;
-    ctx.shadowBlur = 16;
-    ctx.font = '800 32px "Inter", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.shadowBlur = 12;
     ctx.fillStyle = dynColor;
-    ctx.fillText('B', -10 - scatter * 0.9, -4 - scatter * 0.9);
-    ctx.fillText('B', 10 + scatter * 0.9, -4 + scatter * 0.9);
+    if (introT < 1) {
+      // Draw 50 flying pieces assembling into "BB"
+      for (let i = 0; i < bbPieces.length; i++) {
+        const bp = bbPieces[i];
+        const px = bp.sx + (bp.tx - bp.sx) * ease;
+        const py = bp.sy + (bp.ty - bp.sy) * ease;
+        ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
+      }
+    } else {
+      ctx.font = '800 32px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('BB', 0, -4);
+    }
 
     ctx.shadowBlur = 0;
     ctx.font = '600 18px "JetBrains Mono", monospace';
     ctx.fillStyle = dynColor;
-    ctx.fillText('{', -32 - scatter, -4);
-    ctx.fillText('}', 32 + scatter, -4);
+    ctx.fillText('{', -32 - scatter * 0.4, -4);
+    ctx.fillText('}', 32 + scatter * 0.4, -4);
 
     ctx.font = '600 9px "JetBrains Mono", monospace';
     ctx.fillStyle = dynColor;
-    ctx.fillText('JS • PY • TS • GO', 0, 23 + scatter * 0.5);
+    ctx.fillText('JS • PY • TS • GO', 0, 23 + scatter * 0.3);
     ctx.globalAlpha = 1;
     ctx.restore();
 
