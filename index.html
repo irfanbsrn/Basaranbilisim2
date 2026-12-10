@@ -936,6 +936,11 @@
 
     document.getElementById('contactForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Gönderiliyor...';
+
       const inputs = e.target.querySelectorAll('.form-input');
       const payload = {
         ad_soyad: inputs[0].value.trim(),
@@ -943,6 +948,7 @@
         telefon: inputs[2].value.trim(),
         mesaj: inputs[3].value.trim()
       };
+
       try {
         const res = await fetch('/api/teklif', {
           method: 'POST',
@@ -955,7 +961,8 @@
         localLeads.unshift({ ...payload, durum: 'YENİ' });
         localStorage.setItem('bb_leads', JSON.stringify(localLeads));
       }
-      // Send email copy to ibasaran931@gmail.com via FormData
+
+      // Fire-and-forget email copy so UI never blocks
       const fd = new FormData();
       fd.append('_subject', 'Başaran Bilişim - Yeni Teklif Talebi');
       fd.append('_captcha', 'false');
@@ -963,14 +970,14 @@
       fd.append('E-posta', payload.eposta);
       fd.append('Telefon', payload.telefon);
       fd.append('Mesaj', payload.mesaj);
-      try {
-        await fetch('https://formsubmit.co/ajax/ibasaran931@gmail.com', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: fd
-        });
-      } catch (_) {}
+      fetch('https://formsubmit.co/ajax/ibasaran931@gmail.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: fd
+      }).catch(() => {});
 
+      btn.disabled = false;
+      btn.textContent = origText;
       const t = document.getElementById('toast');
       t.classList.add('show');
       e.target.reset();
