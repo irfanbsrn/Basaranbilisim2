@@ -57,8 +57,8 @@
       </div>
       <h1>Yönetici Girişi</h1>
       <p>Site içeriklerini ve gelen teklifleri yönetin.</p>
-      <input type="text" id="uName" class="input" placeholder="Kullanıcı Adı (admin)" value="admin" required />
-      <input type="password" id="uPass" class="input" placeholder="Şifre (Basaran.47)" value="Basaran.47" required />
+      <input type="text" id="uName" class="input" placeholder="Kullanıcı Adı" required autocomplete="off" />
+      <input type="password" id="uPass" class="input" placeholder="Şifre" required autocomplete="off" />
       <button type="submit" class="btn" style="width:100%;">Giriş Yap →</button>
     </form>
   </div>
@@ -195,7 +195,7 @@
       e.preventDefault();
       const u = document.getElementById('uName').value.trim();
       const p = document.getElementById('uPass').value.trim();
-      if (u === 'admin' && p === 'Basaran.47') {
+      if (u === 'admin' && p === 'Mardin.47') {
         loginView.style.display = 'none';
         dashView.style.display = 'block';
         loadLeads();
