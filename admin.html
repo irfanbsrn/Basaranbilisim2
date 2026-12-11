@@ -101,6 +101,25 @@
       </div>
 
       <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Detaylı Ziyaretçi İstatistikleri (Canlı D1)</h2>
+          <button type="button" class="btn btn-outline" onclick="loadAnalytics()" style="padding:7px 14px;font-size:0.82rem;">↻ İstatistikleri Yenile</button>
+        </div>
+        <div class="stats" style="margin-bottom:20px;">
+          <div class="stat-card"><span>Toplam Ziyaret</span><strong id="visTotal">0</strong></div>
+          <div class="stat-card"><span>Bugünkü Ziyaret</span><strong id="visToday">0</strong></div>
+          <div class="stat-card"><span>Mobil Ziyaret</span><strong id="visMobile">0</strong></div>
+          <div class="stat-card"><span>Masaüstü Ziyaret</span><strong id="visDesktop">0</strong></div>
+        </div>
+        <table>
+          <thead><tr><th>Sayfa</th><th>Cihaz</th><th>Tarayıcı</th><th>Tarih / Saat</th></tr></thead>
+          <tbody id="visBody">
+            <tr><td colspan="4" style="color:var(--muted);">Ziyaretçi verisi bekleniyor...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
         <h2>Hızlı İletişim &amp; Site Ayarları</h2>
         <form id="settingsForm" class="grid-2">
           <div>
@@ -186,9 +205,33 @@
       loadLeads();
     }
 
+    async function loadAnalytics() {
+      const tbody = document.getElementById('visBody');
+      try {
+        const res = await fetch('/api/ziyaret');
+        if (!res.ok) throw new Error('API unavailable');
+        const json = await res.json();
+        if (json.ok) {
+          document.getElementById('visTotal').textContent = json.total || 0;
+          document.getElementById('visToday').textContent = json.today || 0;
+          const recent = json.recent || [];
+          document.getElementById('visMobile').textContent = recent.filter(r => r.cihaz === 'Mobil').length;
+          document.getElementById('visDesktop').textContent = recent.filter(r => r.cihaz !== 'Mobil').length;
+          tbody.innerHTML = recent.map(r => `
+            <tr>
+              <td>${r.sayfa}</td>
+              <td>${r.cihaz}</td>
+              <td>${r.tarayici}</td>
+              <td style="color:var(--muted);font-size:0.82rem;">${r.created_at}</td>
+            </tr>
+          `).join('') || '<tr><td colspan="4" style="color:var(--muted);">Henüz ziyaret kaydı yok.</td></tr>';
+        }
+      } catch (_) {}
+    }
+
     window.addEventListener('storage', loadLeads);
     setInterval(() => {
-      if (dashView.style.display === 'block') loadLeads();
+      if (dashView.style.display === 'block') { loadLeads(); loadAnalytics(); }
     }, 5000);
 
     document.getElementById('loginForm').addEventListener('submit', e => {
@@ -199,6 +242,7 @@
         loginView.style.display = 'none';
         dashView.style.display = 'block';
         loadLeads();
+        loadAnalytics();
       } else {
         alert('Hatalı kullanıcı adı veya şifre!');
       }

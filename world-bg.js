@@ -1,5 +1,16 @@
 (function () {
   const aura = document.createElement('div');
+  // Log subpage visit to Cloudflare D1
+  (function () {
+    const ua = navigator.userAgent;
+    const cihaz = /Mobi|Android|iPhone/i.test(ua) ? 'Mobil' : 'Masaüstü';
+    const tarayici = /Edg/i.test(ua) ? 'Edge' : /Chrome/i.test(ua) ? 'Chrome' : /Firefox/i.test(ua) ? 'Firefox' : /Safari/i.test(ua) ? 'Safari' : 'Diğer';
+    fetch('/api/ziyaret', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sayfa: location.pathname, cihaz, tarayici })
+    }).catch(() => {});
+  })();
   aura.style.cssText = 'position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(52,211,153,0.16) 0%,rgba(16,185,129,0.06) 45%,transparent 72%);transition:left 0.08s ease-out,top 0.08s ease-out;';
   document.body.prepend(aura);
 

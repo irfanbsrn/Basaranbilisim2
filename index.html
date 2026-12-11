@@ -910,6 +910,18 @@
       });
     });
 
+    // Log visit to Cloudflare D1
+    (function () {
+      const ua = navigator.userAgent;
+      const cihaz = /Mobi|Android|iPhone/i.test(ua) ? 'Mobil' : 'Masaüstü';
+      const tarayici = /Edg/i.test(ua) ? 'Edge' : /Chrome/i.test(ua) ? 'Chrome' : /Firefox/i.test(ua) ? 'Firefox' : /Safari/i.test(ua) ? 'Safari' : 'Diğer';
+      fetch('/api/ziyaret', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sayfa: location.pathname, cihaz, tarayici })
+      }).catch(() => {});
+    })();
+
     // Smooth anchor scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
