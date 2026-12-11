@@ -169,9 +169,9 @@
     angleY += (targetAngleY - angleY) * 0.04 + 0.0005;
     tiltX += (targetTiltX - tiltX) * 0.04;
     flowTime += 0.0014;
-    if (introT < 1) introT = Math.min(1, introT + 0.0045);
+    if (introT < 1) introT = Math.min(1, introT + 0.0065);
     const ease = 1 - Math.pow(1 - introT, 3);
-    const scatter = (1 - ease) * 340;
+    const scatter = (1 - ease) * 380;
 
     const radius = Math.min(w, h) * 0.58, cx = w * 0.52, cy = h * 0.5;
     const cosY = Math.cos(angleY), sinY = Math.sin(angleY), cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
@@ -213,35 +213,25 @@
     ctx.setLineDash([]);
     ctx.restore();
 
-    ctx.globalAlpha = Math.min(1, ease * 1.2);
+    ctx.globalAlpha = 1;
     ctx.shadowColor = dynGlow;
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = 16;
     ctx.fillStyle = dynColor;
-    if (introT < 0.65) {
-      // Draw 50 flying pieces assembling into "BB"
-      for (let i = 0; i < bbPieces.length; i++) {
-        const bp = bbPieces[i];
-        const px = bp.sx + (bp.tx - bp.sx) * ease;
-        const py = bp.sy + (bp.ty - bp.sy) * ease;
-        ctx.fillRect(px - 2.5, py - 2.5, 5, 5);
-      }
-    } else {
-      ctx.font = '800 32px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('BB', 0, -4);
-    }
+    ctx.font = '800 32px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('B', -10 - scatter * 0.9, -4 - scatter * 0.9);
+    ctx.fillText('B', 10 + scatter * 0.9, -4 + scatter * 0.9);
 
     ctx.shadowBlur = 0;
     ctx.font = '600 18px "JetBrains Mono", monospace';
     ctx.fillStyle = dynColor;
-    ctx.fillText('{', -32 - scatter * 0.4, -4);
-    ctx.fillText('}', 32 + scatter * 0.4, -4);
+    ctx.fillText('{', -32 - scatter, -4);
+    ctx.fillText('}', 32 + scatter, -4);
 
     ctx.font = '600 9px "JetBrains Mono", monospace';
     ctx.fillStyle = dynColor;
-    ctx.fillText('JS • PY • TS • GO', 0, 23 + scatter * 0.3);
-    ctx.globalAlpha = 1;
+    ctx.fillText('JS • PY • TS • GO', 0, 23 + scatter * 0.5);
     ctx.restore();
 
     const proj = nodes.map(n => {
